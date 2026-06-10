@@ -1,2 +1,2 @@
 @javax.annotation.ParametersAreNonnullByDefault
-package com.nightmareprayershuffled;
+package com.playercircles;

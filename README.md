@@ -1,33 +1,44 @@
-# Nightmare Prayer Shuffle Indicator
+# Player Circles
 
-A RuneLite plugin that shows a visual indicator when **The Nightmare** or **Phosani's Nightmare** shuffles your protection prayers.
+Draws a configurable circle under players — useful for boss fights, PvP, and general player tracking.
 
-## What it does
+## Modes
 
-During the fight, The Nightmare can curse you and shuffle which buttons activate which protection prayer. This plugin tells you **when** that shuffle is active — it does **not** tell you which prayer to click, keeping it within Jagex's rules.
+**3D circle** — a disc rendered directly in the game world. Other models (NPCs, objects) occlude it naturally, so it never floats above scenery.
 
-When the curse is active, the plugin shows:
+**2D ring** — a flat overlay ring projected onto the terrain. Supports solid or dashed outlines with zoom-adaptive dash sizing.
 
-- **Prayer highlights** — a coloured outline drawn around the three protection prayer buttons (Protect from Magic, Protect from Missiles, Protect from Melee)
-- **Text overlay** — a "PRAYERS SHUFFLED" panel above the chatbox
-- **InfoBox icon** — a circular-arrows icon in the infobox area
+Both modes can be active at the same time.
 
-All three indicators are independently toggleable and fully configurable.
+## Per-type targeting
 
-## Configuration
+Each mode has independent checkboxes for:
 
-| Section | Option | Description |
-|---|---|---|
-| Prayer Highlight | Show prayer highlight | Toggle the prayer button outlines |
-| Prayer Highlight | Highlight color | Color and opacity of the prayer outlines |
-| Prayer Highlight | Outline width | Thickness of the outline (1–5 px) |
-| Text Overlay | Show text overlay | Toggle the text panel |
-| Text Overlay | Panel color | Background color of the panel |
-| Text Overlay | Text color | Color of the "PRAYERS SHUFFLED" text |
-| Text Overlay | Font | RuneScape / RuneScape Small / RuneScape Bold |
-| InfoBox | Show infobox | Toggle the circular-arrows icon |
-| InfoBox | Infobox color | Color and opacity of the icon background |
+- Own player
+- Friends
+- Clan members
+- Team-cape members
+- All other players
+- Other players in PVP zones (wilderness, PVP worlds, Deadman)
 
-## Jagex rules
+## Colors
 
-This plugin only indicates **that** prayers are shuffled — it provides no information about which specific prayers have swapped. It is equivalent to a player noticing the visual shuffle effect themselves.
+Every player type has its own fill color and outline color, all with full alpha control.
+
+## 2D ring options
+
+- Solid or dashed outline
+- Dash density (1–5), automatically scales with camera zoom so segments stay evenly spaced at any zoom level
+- Outline thickness (1–10)
+- True tile mode for own player — snaps your circle to the server-confirmed tile position
+
+## 3D disc options
+
+- Circle size (20–200% of a tile)
+- Two disc shapes: Shadow (4143) and Shadow Pool (49398)
+- Ground offset — lifts the disc above the terrain surface to prevent z-fighting on slopes
+- Outline with per-type outline colors and thickness control
+
+## Defaults
+
+3D circle enabled, soft black fill (alpha 90), own player only, 85% tile width, Shadow Pool shape.
