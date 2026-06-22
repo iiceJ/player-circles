@@ -1,6 +1,6 @@
 # Player Circles
 
-Draws a configurable circle under players — useful for boss fights, PvP, and general player tracking.
+Draws a configurable circle under players. 3D disc rendered in-world (models occlude it) and 2D overlay ring with solid/dashed outline options. Per-type colors for self, friends, clan, team, and PVP. True tile support.
 
 ## Modes
 
@@ -41,4 +41,4 @@ Every player type has its own fill color and outline color, all with full alpha 
 
 ## Defaults
 
-3D circle enabled, soft black fill (alpha 90), own player only, 85% tile width, Shadow Pool shape.
+3D circle enabled, cyan fill (#5500FF alpha 85), cyan outline (#6300FF alpha 99) enabled, own player only, 85% tile width, Shadow Pool shape.

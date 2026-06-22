@@ -121,7 +121,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color selfColor()
 	{
-		return new Color(0, 0, 0, 90);
+		return new Color(0, 255, 241, 85);
 	}
 
 	@Alpha
@@ -236,7 +236,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default boolean outline()
 	{
-		return false;
+		return true;
 	}
 
 	@Range(min = 1, max = 10)
@@ -262,7 +262,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color selfOutlineColor()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(0, 255, 241, 99);
 	}
 
 	@Alpha
@@ -425,7 +425,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color selfColor2d()
 	{
-		return new Color(0, 0, 0, 90);
+		return new Color(0, 255, 241, 85);
 	}
 
 	@Alpha
@@ -502,7 +502,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default boolean outline2d()
 	{
-		return false;
+		return true;
 	}
 
 	@Range(min = 1, max = 10)
@@ -553,7 +553,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color selfOutlineColor2d()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(0, 255, 241, 99);
 	}
 
 	@Alpha
