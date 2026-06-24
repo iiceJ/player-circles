@@ -99,8 +99,7 @@ public class PlayerCirclesOverlay extends Overlay
 		{
 			return config.clanColor2d();
 		}
-		if (config.drawTeam2d() && local != null
-			&& local.getTeam() > 0 && local.getTeam() == player.getTeam())
+		if (config.drawTeam2d() && player.isFriendsChatMember())
 		{
 			return config.teamColor2d();
 		}
@@ -129,8 +128,7 @@ public class PlayerCirclesOverlay extends Overlay
 		{
 			return config.clanOutlineColor2d();
 		}
-		if (config.drawTeam2d() && local != null
-			&& local.getTeam() > 0 && local.getTeam() == player.getTeam())
+		if (config.drawTeam2d() && player.isFriendsChatMember())
 		{
 			return config.teamOutlineColor2d();
 		}

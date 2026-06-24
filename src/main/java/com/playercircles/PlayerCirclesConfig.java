@@ -77,8 +77,8 @@ public interface PlayerCirclesConfig extends Config
 
 	@ConfigItem(
 		keyName = "drawTeam",
-		name = "Team members",
-		description = "Draw 3D circle under team-cape members",
+		name = "Friends chat members",
+		description = "Draw 3D circle under members of your friends chat",
 		section = appearanceSection,
 		position = 4
 	)
@@ -153,8 +153,8 @@ public interface PlayerCirclesConfig extends Config
 	@Alpha
 	@ConfigItem(
 		keyName = "teamColor",
-		name = "Team color",
-		description = "Shadow color for team members",
+		name = "Friends chat color",
+		description = "Shadow color for friends chat members",
 		section = appearanceSection,
 		position = 10
 	)
@@ -275,7 +275,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color friendOutlineColor()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(0, 213, 88, 140);
 	}
 
 	@Alpha
@@ -288,20 +288,20 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color clanOutlineColor()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(0, 142, 255, 140);
 	}
 
 	@Alpha
 	@ConfigItem(
 		keyName = "teamOutlineColor",
-		name = "Team outline color",
-		description = "Outline color for team members (3D mode)",
+		name = "Friends chat outline color",
+		description = "Outline color for friends chat members (3D mode)",
 		section = appearanceSection,
 		position = 21
 	)
 	default Color teamOutlineColor()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(255, 191, 0, 140);
 	}
 
 	@Alpha
@@ -314,7 +314,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color otherOutlineColor()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(255, 23, 5, 140);
 	}
 
 	// ---- 2D ring ----
@@ -381,8 +381,8 @@ public interface PlayerCirclesConfig extends Config
 
 	@ConfigItem(
 		keyName = "drawTeam2d",
-		name = "Team members",
-		description = "Draw 2D ring under team-cape members",
+		name = "Friends chat members",
+		description = "Draw 2D ring under members of your friends chat",
 		section = twoDSection,
 		position = 5
 	)
@@ -457,8 +457,8 @@ public interface PlayerCirclesConfig extends Config
 	@Alpha
 	@ConfigItem(
 		keyName = "teamColor2d",
-		name = "Team color",
-		description = "Circle color for team members (2D mode)",
+		name = "Friends chat color",
+		description = "Circle color for friends chat members (2D mode)",
 		section = twoDSection,
 		position = 11
 	)
@@ -566,7 +566,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color friendOutlineColor2d()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(0, 213, 88, 140);
 	}
 
 	@Alpha
@@ -579,20 +579,20 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color clanOutlineColor2d()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(0, 142, 255, 140);
 	}
 
 	@Alpha
 	@ConfigItem(
 		keyName = "teamOutlineColor2d",
-		name = "Team outline color",
-		description = "Outline color for team members (2D mode)",
+		name = "Friends chat outline color",
+		description = "Outline color for friends chat members (2D mode)",
 		section = twoDSection,
 		position = 21
 	)
 	default Color teamOutlineColor2d()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(255, 191, 0, 140);
 	}
 
 	@Alpha
@@ -605,7 +605,7 @@ public interface PlayerCirclesConfig extends Config
 	)
 	default Color otherOutlineColor2d()
 	{
-		return new Color(255, 255, 255, 140);
+		return new Color(255, 23, 5, 140);
 	}
 
 }

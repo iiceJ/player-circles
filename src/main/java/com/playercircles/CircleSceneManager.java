@@ -116,6 +116,21 @@ class CircleSceneManager
 		{
 			clearAll();
 		}
+		else if (state == GameState.LOGGED_IN)
+		{
+			// After a teleport the local player may not fire PlayerSpawned again.
+			// Re-scan all players in the current world view to restore any missing discs.
+			if (client.getTopLevelWorldView() != null)
+			{
+				for (Player p : client.getTopLevelWorldView().players())
+				{
+					if (p != null)
+					{
+						spawnDisc(p);
+					}
+				}
+			}
+		}
 	}
 
 	@Subscribe
@@ -638,8 +653,7 @@ class CircleSceneManager
 		{
 			return config.clanColor();
 		}
-		if (config.drawTeam() && local != null
-			&& local.getTeam() > 0 && local.getTeam() == player.getTeam())
+		if (config.drawTeam() && player.isFriendsChatMember())
 		{
 			return config.teamColor();
 		}
@@ -669,8 +683,7 @@ class CircleSceneManager
 		{
 			return config.clanOutlineColor();
 		}
-		if (config.drawTeam() && local != null
-			&& local.getTeam() > 0 && local.getTeam() == player.getTeam())
+		if (config.drawTeam() && player.isFriendsChatMember())
 		{
 			return config.teamOutlineColor();
 		}
