@@ -10,8 +10,8 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @PluginDescriptor(
 	name = "Player Circles",
-	description = "3D in-world disc and 2D overlay ring under players. Per-type colors for self, friends, clan, team, and PVP. True tile, dashed outline, boss fights.",
-	tags = {"shadow", "circle", "indicator", "player", "soul wars", "deadman", "pvp", "wilderness", "nightmare", "boss", "highlight", "3d", "2d", "true tile"}
+	description = "3D in-world disc and 2D overlay ring under players. Per-type colors for self, friends, clan, friends chat, and party members. True tile and dashed outline support.",
+	tags = {"circle", "indicator", "player", "highlight", "shadow", "pvp", "wilderness", "party", "friends", "clan", "3d", "2d", "true tile"}
 )
 public class PlayerCirclesPlugin extends Plugin
 {

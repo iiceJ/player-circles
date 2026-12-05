@@ -24,7 +24,6 @@ dependencies {
 }
 
 group = 'com.playercircles'
-version = '1.0.0'
 
 sourceCompatibility = '11'
 targetCompatibility = '11'

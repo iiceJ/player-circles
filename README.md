@@ -1,6 +1,6 @@
 # Player Circles
 
-Draws a configurable circle under players. 3D disc rendered in-world (models occlude it) and 2D overlay ring with solid/dashed outline options. Per-type colors for self, friends, clan, team, and PVP. True tile support.
+Draws a configurable circle under players. 3D disc rendered in-world (models occlude it) and 2D overlay ring with solid/dashed outline options. Per-type colors for self, friends, clan, friends chat, party members, and PVP. True tile support.
 
 ## Modes
 
@@ -17,7 +17,8 @@ Each mode has independent checkboxes for:
 - Own player
 - Friends
 - Clan members
-- Team-cape members
+- Friends chat members
+- Party members (RuneLite party)
 - All other players
 - Other players in PVP zones (wilderness, PVP worlds, Deadman)
 
@@ -38,7 +39,3 @@ Every player type has its own fill color and outline color, all with full alpha 
 - Two disc shapes: Shadow (4143) and Shadow Pool (49398)
 - Ground offset — lifts the disc above the terrain surface to prevent z-fighting on slopes
 - Outline with per-type outline colors and thickness control
-
-## Defaults
-
-3D circle enabled, cyan fill (#5500FF alpha 85), cyan outline (#6300FF alpha 99) enabled, own player only, 85% tile width, Shadow Pool shape.

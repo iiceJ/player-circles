@@ -14,6 +14,7 @@ import net.runelite.api.Point;
 import net.runelite.api.Varbits;
 import net.runelite.api.WorldType;
 import net.runelite.api.coords.LocalPoint;
+import net.runelite.client.party.PartyService;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
@@ -37,12 +38,14 @@ public class PlayerCirclesOverlay extends Overlay
 
 	private final Client client;
 	private final PlayerCirclesConfig config;
+	private final PartyService partyService;
 
 	@Inject
-	private PlayerCirclesOverlay(Client client, PlayerCirclesConfig config)
+	private PlayerCirclesOverlay(Client client, PlayerCirclesConfig config, PartyService partyService)
 	{
 		this.client = client;
 		this.config = config;
+		this.partyService = partyService;
 		setPosition(OverlayPosition.DYNAMIC);
 		setLayer(OverlayLayer.ABOVE_SCENE);
 		setPriority(Overlay.PRIORITY_LOW);
@@ -103,6 +106,10 @@ public class PlayerCirclesOverlay extends Overlay
 		{
 			return config.teamColor2d();
 		}
+		if (config.drawParty2d() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyColor2d();
+		}
 		if (config.drawOthersPvp2d() && isInPvpZone())
 		{
 			return config.otherPvpColor2d();
@@ -131,6 +138,10 @@ public class PlayerCirclesOverlay extends Overlay
 		if (config.drawTeam2d() && player.isFriendsChatMember())
 		{
 			return config.teamOutlineColor2d();
+		}
+		if (config.drawParty2d() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyOutlineColor2d();
 		}
 		return config.otherOutlineColor2d();
 	}

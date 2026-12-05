@@ -27,6 +27,7 @@ import net.runelite.client.callback.ClientThread;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
+import net.runelite.client.party.PartyService;
 
 @Slf4j
 class CircleSceneManager
@@ -42,6 +43,9 @@ class CircleSceneManager
 
 	@Inject
 	private EventBus eventBus;
+
+	@Inject
+	private PartyService partyService;
 
 	/** Main fill disc, one per tracked player. */
 	private final Map<Player, RuneLiteObject> objects = new HashMap<>();
@@ -256,6 +260,7 @@ class CircleSceneManager
 			|| key.equals("friendColor")
 			|| key.equals("clanColor")
 			|| key.equals("teamColor")
+			|| key.equals("partyColor")
 			|| key.equals("otherColor")
 			|| key.equals("otherPvpColor")
 			|| key.equals("discModel")
@@ -266,6 +271,7 @@ class CircleSceneManager
 			|| key.equals("friendOutlineColor")
 			|| key.equals("clanOutlineColor")
 			|| key.equals("teamOutlineColor")
+			|| key.equals("partyOutlineColor")
 			|| key.equals("otherOutlineColor"))
 		{
 			modelCache.clear();
@@ -657,6 +663,10 @@ class CircleSceneManager
 		{
 			return config.teamColor();
 		}
+		if (config.drawParty() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyColor();
+		}
 		if (config.drawOthersPvp() && isInPvpZone())
 		{
 			return config.otherPvpColor();
@@ -686,6 +696,10 @@ class CircleSceneManager
 		if (config.drawTeam() && player.isFriendsChatMember())
 		{
 			return config.teamOutlineColor();
+		}
+		if (config.drawParty() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyOutlineColor();
 		}
 		return config.otherOutlineColor();
 	}
