@@ -22,6 +22,8 @@ Each mode has independent checkboxes for:
 - All other players
 - Other players in PVP zones (wilderness, PVP worlds, Deadman)
 
+If a player is in more than one group, the same order as RuneLite's Player Indicators is used: party members, friends, friends chat members, clan members.
+
 ## Colors
 
 Every player type has its own fill color and outline color, all with full alpha control.

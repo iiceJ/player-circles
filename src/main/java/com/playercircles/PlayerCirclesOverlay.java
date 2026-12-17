@@ -11,9 +11,9 @@ import net.runelite.api.Client;
 import net.runelite.api.Perspective;
 import net.runelite.api.Player;
 import net.runelite.api.Point;
-import net.runelite.api.Varbits;
 import net.runelite.api.WorldType;
 import net.runelite.api.coords.LocalPoint;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.party.PartyService;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
@@ -94,21 +94,21 @@ public class PlayerCirclesOverlay extends Overlay
 		{
 			return config.drawSelf2d() ? config.selfColor2d() : null;
 		}
+		if (config.drawParty2d() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyColor2d();
+		}
 		if (config.drawFriends2d() && player.isFriend())
 		{
 			return config.friendColor2d();
-		}
-		if (config.drawClan2d() && player.isClanMember())
-		{
-			return config.clanColor2d();
 		}
 		if (config.drawTeam2d() && player.isFriendsChatMember())
 		{
 			return config.teamColor2d();
 		}
-		if (config.drawParty2d() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		if (config.drawClan2d() && player.isClanMember())
 		{
-			return config.partyColor2d();
+			return config.clanColor2d();
 		}
 		if (config.drawOthersPvp2d() && isInPvpZone())
 		{
@@ -127,21 +127,21 @@ public class PlayerCirclesOverlay extends Overlay
 		{
 			return config.selfOutlineColor2d();
 		}
+		if (config.drawParty2d() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyOutlineColor2d();
+		}
 		if (config.drawFriends2d() && player.isFriend())
 		{
 			return config.friendOutlineColor2d();
-		}
-		if (config.drawClan2d() && player.isClanMember())
-		{
-			return config.clanOutlineColor2d();
 		}
 		if (config.drawTeam2d() && player.isFriendsChatMember())
 		{
 			return config.teamOutlineColor2d();
 		}
-		if (config.drawParty2d() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		if (config.drawClan2d() && player.isClanMember())
 		{
-			return config.partyOutlineColor2d();
+			return config.clanOutlineColor2d();
 		}
 		return config.otherOutlineColor2d();
 	}
@@ -229,6 +229,6 @@ public class PlayerCirclesOverlay extends Overlay
 		{
 			return true;
 		}
-		return client.getVarbitValue(Varbits.IN_WILDERNESS) > 0;
+		return client.getVarbitValue(VarbitID.INSIDE_WILDERNESS) > 0;
 	}
 }

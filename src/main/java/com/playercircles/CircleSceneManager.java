@@ -16,14 +16,13 @@ import net.runelite.api.ModelData;
 import net.runelite.api.Perspective;
 import net.runelite.api.Player;
 import net.runelite.api.RuneLiteObject;
-import net.runelite.api.Varbits;
 import net.runelite.api.WorldType;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.PlayerDespawned;
 import net.runelite.api.events.PlayerSpawned;
-import net.runelite.client.callback.ClientThread;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
@@ -34,9 +33,6 @@ class CircleSceneManager
 {
 	@Inject
 	private Client client;
-
-	@Inject
-	private ClientThread clientThread;
 
 	@Inject
 	private PlayerCirclesConfig config;
@@ -63,6 +59,8 @@ class CircleSceneManager
 	private final Set<Long> approachAFailedKeys = new HashSet<>();
 	/** Cache for Approach-B outline ring models. */
 	private final Map<Long, Model> outlineModelCache = new HashMap<>();
+	/** Disc models that failed to load, so the warning is only logged once each. */
+	private final Set<Integer> failedModelIds = new HashSet<>();
 
 	// -------------------------------------------------------------------------
 	// Lifecycle
@@ -538,7 +536,10 @@ class CircleSceneManager
 		ModelData data = client.loadModelData(modelId);
 		if (data == null)
 		{
-			log.warn("PlayerCircles: loadModelData({}) returned null -- try the other disc shape.", modelId);
+			if (failedModelIds.add(modelId))
+			{
+				log.warn("PlayerCircles: loadModelData({}) returned null -- try the other disc shape.", modelId);
+			}
 			return null;
 		}
 
@@ -635,11 +636,7 @@ class CircleSceneManager
 
 	// ---- Player color helpers ----
 
-	/**
-	 * Returns the local point to use for disc placement.
-	 * True tile mode snaps to the server-confirmed tile; smooth uses the
-	 * interpolated client position for fluid movement.
-	 */
+	/** Returns the local point to use for disc placement (the smooth client position). */
 	private LocalPoint getPlayerLocalPoint(Player player)
 	{
 		return player.getLocalLocation();
@@ -651,21 +648,21 @@ class CircleSceneManager
 		{
 			return config.drawSelf() ? config.selfColor() : null;
 		}
+		if (config.drawParty() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyColor();
+		}
 		if (config.drawFriends() && player.isFriend())
 		{
 			return config.friendColor();
-		}
-		if (config.drawClan() && player.isClanMember())
-		{
-			return config.clanColor();
 		}
 		if (config.drawTeam() && player.isFriendsChatMember())
 		{
 			return config.teamColor();
 		}
-		if (config.drawParty() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		if (config.drawClan() && player.isClanMember())
 		{
-			return config.partyColor();
+			return config.clanColor();
 		}
 		if (config.drawOthersPvp() && isInPvpZone())
 		{
@@ -685,21 +682,21 @@ class CircleSceneManager
 		{
 			return config.selfOutlineColor();
 		}
+		if (config.drawParty() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		{
+			return config.partyOutlineColor();
+		}
 		if (config.drawFriends() && player.isFriend())
 		{
 			return config.friendOutlineColor();
-		}
-		if (config.drawClan() && player.isClanMember())
-		{
-			return config.clanOutlineColor();
 		}
 		if (config.drawTeam() && player.isFriendsChatMember())
 		{
 			return config.teamOutlineColor();
 		}
-		if (config.drawParty() && partyService.isInParty() && partyService.getMemberByDisplayName(player.getName()) != null)
+		if (config.drawClan() && player.isClanMember())
 		{
-			return config.partyOutlineColor();
+			return config.clanOutlineColor();
 		}
 		return config.otherOutlineColor();
 	}
@@ -711,6 +708,6 @@ class CircleSceneManager
 		{
 			return true;
 		}
-		return client.getVarbitValue(Varbits.IN_WILDERNESS) > 0;
+		return client.getVarbitValue(VarbitID.INSIDE_WILDERNESS) > 0;
 	}
 }
